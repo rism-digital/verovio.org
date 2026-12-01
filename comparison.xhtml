@@ -201,6 +201,10 @@ versions:
                     {% endfor %}
 
                     {% assign categories = categories | uniq | sort %}
+                    {% assign categories = categories | where_exp: "item", "item != 'midi'" %}
+                    {% assign categories = categories | where_exp: "item", "item != 'musicxml'" %}
+                    {% assign categories = categories | where_exp: "item", "item != 'README.md'" %}
+                    {% assign categories = categories | where_exp: "item", "item != 'LICENSE'" %}
                     <select class="form-control" id="catSelect">
                         <option value=""></option>
                         {% for category in categories %}
