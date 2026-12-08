@@ -1,0 +1,13 @@
+{%- assign test_categories = "" | split: "," -%}
+{%- assign test_collection = site.collections | where: "label", "tests" | first -%}
+{%- for file in test_collection.files -%}
+    {%- assign test_path = file.path | split: "/" -%}
+    {%- if test_path.size > 2 -%}
+        {%- assign test_category = test_path[1] -%}
+        {%- assign test_category_prefix = test_category | slice: 0, 1 -%}
+        {%- unless test_category_prefix == "_" -%}
+            {%- assign test_categories = test_categories | push: test_category -%}
+        {%- endunless -%}
+    {%- endif -%}
+{%- endfor -%}
+{%- assign test_categories = test_categories | uniq | sort -%}

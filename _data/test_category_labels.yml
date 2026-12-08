@@ -1,0 +1,16 @@
+barline: BarLine
+beamspan: BeamSpan
+bracketspan: BracketSpan
+btrem: BTrem
+cpmark: CpMark
+ftrem: FTrem
+gracenote: Grace note
+keysig: KeySig
+metersig: MeterSig
+mnum: MNum
+mrest: MRest
+pgfoot: PgFoot
+pghead: PgHead
+repeatmark: RepeatMark
+stagedir: StageDir
+symboldef: SymbolDef

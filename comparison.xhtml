@@ -190,25 +190,12 @@ versions:
 
                     <h4>Select a test category</h4>
 
-                    {% assign categories = "" | split: ',' %}
-                    {% for collection in site.collections %}
-                        {% unless collection.label == "posts" %}
-                            {% for file in collection.files %}
-                                {% assign path = file.path | split: '/' %}
-                                {% assign categories = categories | push: path[1] %}
-                            {% endfor %}
-                        {% endunless %}
-                    {% endfor %}
-
-                    {% assign categories = categories | uniq | sort %}
-                    {% assign categories = categories | where_exp: "item", "item != 'midi'" %}
-                    {% assign categories = categories | where_exp: "item", "item != 'musicxml'" %}
-                    {% assign categories = categories | where_exp: "item", "item != 'README.md'" %}
-                    {% assign categories = categories | where_exp: "item", "item != 'LICENSE'" %}
+                    {% include test-categories.html %}
                     <select class="form-control" id="catSelect">
                         <option value=""></option>
-                        {% for category in categories %}
-                        <option value="{{ category }}">{{ category | capitalize }}</option>
+                        {% for category in test_categories %}
+                            {% assign default_label = category | capitalize %}
+                            <option value="{{ category }}">{{ site.data.test_category_labels[category] | default: default_label }}</option>
                         {% endfor %}
                     </select>
                     
